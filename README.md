@@ -1,0 +1,8 @@
+# ROAD FURY
+
+Precisa do Node.js.
+
+    npm install
+    npm run dev
+
+Abra http://localhost:3000

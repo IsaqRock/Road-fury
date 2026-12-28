@@ -1,0 +1,604 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --color-rf-red: #dc2626;
+  --color-rf-red-dark: #991b1b;
+  --color-rf-yellow: #facc15;
+  --color-rf-yellow-dark: #b45309;
+  --color-rf-blue: #162a4f;
+  --color-rf-blue-dark: #0d1930;
+  --color-rf-blue-light: #254680;
+  --color-rf-outline: #0a1020;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-pixel);
+    overflow: hidden;
+  }
+}
+
+.pixel-art {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Crisp dark-outlined pixel typography */
+.px-text-white {
+  font-family: var(--font-pixel);
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 #0a1020,
+     2px -2px 0 #0a1020,
+    -2px  2px 0 #0a1020,
+     2px  2px 0 #0a1020,
+     0px -2px 0 #0a1020,
+     0px  2px 0 #0a1020,
+    -2px  0px 0 #0a1020,
+     2px  0px 0 #0a1020,
+     0px  4px 0 #050811;
+}
+
+.px-text-yellow {
+  font-family: var(--font-pixel);
+  color: #facc15;
+  text-shadow:
+    -2px -2px 0 #0a1020,
+     2px -2px 0 #0a1020,
+    -2px  2px 0 #0a1020,
+     2px  2px 0 #0a1020,
+     0px -2px 0 #0a1020,
+     0px  2px 0 #0a1020,
+    -2px  0px 0 #0a1020,
+     2px  0px 0 #0a1020,
+     0px  4px 0 #050811;
+}
+
+.px-text-red {
+  font-family: var(--font-pixel);
+  color: #ef4444;
+  text-shadow:
+    -2px -2px 0 #0a1020,
+     2px -2px 0 #0a1020,
+    -2px  2px 0 #0a1020,
+     2px  2px 0 #0a1020,
+     0px -2px 0 #0a1020,
+     0px  2px 0 #0a1020,
+    -2px  0px 0 #0a1020,
+     2px  0px 0 #0a1020,
+     0px  4px 0 #050811;
+}
+
+.px-text-title {
+  font-family: var(--font-pixel);
+  text-shadow:
+    -4px -4px 0 #0a1020,
+     4px -4px 0 #0a1020,
+    -4px  4px 0 #0a1020,
+     4px  4px 0 #0a1020,
+     0px -4px 0 #0a1020,
+     0px  4px 0 #0a1020,
+    -4px  0px 0 #0a1020,
+     4px  0px 0 #0a1020,
+     0px  8px 0 #050811;
+}
+
+/* Crisp metallic riveted panel (dark brushed steel + bevel + hard shadow) */
+.px-panel {
+  position: relative;
+  background: linear-gradient(180deg, #1b3158 0%, #10203b 48%, #0c172b 100%);
+  border: 4px solid #060a14;
+  box-shadow:
+    inset 0 0 0 2px #475569,
+    inset 0 4px 0 #94a3b8,
+    inset 0 -4px 0 #080f1d,
+    0 8px 0 rgba(4, 7, 15, 0.9);
+}
+
+/* Shared metallic corner rivets + volumetric beveled button base */
+.px-btn {
+  font-family: var(--font-pixel);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #060a14;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  overflow: hidden;
+  transition: transform 65ms steps(2), filter 90ms ease, box-shadow 70ms ease;
+}
+
+/* 4 crisp corner steel screws/rivets on every button! */
+.px-btn::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 4px;
+  background-image:
+    radial-gradient(circle, #f1f5f9 0 1.4px, #334155 1.4px 2.6px, transparent 2.8px),
+    radial-gradient(circle, #f1f5f9 0 1.4px, #334155 1.4px 2.6px, transparent 2.8px),
+    radial-gradient(circle, #cbd5e1 0 1.4px, #1e293b 1.4px 2.6px, transparent 2.8px),
+    radial-gradient(circle, #cbd5e1 0 1.4px, #1e293b 1.4px 2.6px, transparent 2.8px);
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+  background-position: left top, right top, left bottom, right bottom;
+  opacity: 0.9;
+}
+
+/* Diagonal sheen overlay triggered on hover/selection */
+.px-btn::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 78%);
+  transform: translateX(-115%);
+  transition: transform 220ms ease;
+}
+
+.px-btn:hover::after,
+.px-btn[data-selected="true"]::after,
+.px-btn:focus-visible::after {
+  transform: translateX(115%);
+}
+
+/* Primary Metallic Red Button */
+.px-btn-red {
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 48%, #991b1b 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 0 0 2px #cbd5e1,
+    inset 0 5px 0 #fca5a5,
+    inset 0 -5px 0 #7f1d1d,
+    0 6px 0 #060a14;
+  text-shadow: 0 2px 0 #060a14;
+}
+
+.px-btn-red:hover,
+.px-btn-red[data-selected="true"],
+.px-btn-red:focus-visible {
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 0 0 2px #fef08a,
+    inset 0 5px 0 #fecaca,
+    inset 0 -5px 0 #991b1b,
+    0 0 18px rgba(250, 204, 21, 0.55),
+    0 6px 0 #060a14;
+}
+
+.px-btn-red:active,
+.px-btn-red[data-pressed="true"] {
+  background: linear-gradient(180deg, #b91c1c 0%, #991b1b 100%);
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0 0 2px #fde047,
+    inset 0 4px 0 #7f1d1d,
+    0 2px 0 #060a14;
+}
+
+/* Primary Metallic Yellow Button */
+.px-btn-yellow {
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 44%, #ca8a04 100%);
+  color: #0a1020;
+  box-shadow:
+    inset 0 0 0 2px #f8fafc,
+    inset 0 5px 0 #fef9c3,
+    inset 0 -5px 0 #a16207,
+    0 6px 0 #060a14;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.px-btn-yellow:hover,
+.px-btn-yellow[data-selected="true"],
+.px-btn-yellow:focus-visible {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 0 0 2px #ffffff,
+    inset 0 5px 0 #ffffff,
+    inset 0 -5px 0 #b45309,
+    0 0 22px rgba(250, 204, 21, 0.72),
+    0 6px 0 #060a14;
+}
+
+.px-btn-yellow:active,
+.px-btn-yellow[data-pressed="true"] {
+  background: linear-gradient(180deg, #eab308 0%, #b45309 100%);
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0 0 2px #fef08a,
+    inset 0 4px 0 #854d0e,
+    0 2px 0 #060a14;
+}
+
+/* Metallic Steel-Blue Button */
+.px-btn-blue {
+  background: linear-gradient(180deg, #2b4f91 0%, #1a3361 50%, #102140 100%);
+  color: #f8fafc;
+  box-shadow:
+    inset 0 0 0 2px #94a3b8,
+    inset 0 5px 0 #60a5fa,
+    inset 0 -5px 0 #0b162b,
+    0 6px 0 #060a14;
+  text-shadow: 0 2px 0 #060a14;
+}
+
+.px-btn-blue:hover,
+.px-btn-blue[data-selected="true"],
+.px-btn-blue:focus-visible {
+  color: #fde047;
+  filter: brightness(1.12);
+  box-shadow:
+    inset 0 0 0 2px #facc15,
+    inset 0 5px 0 #93c5fd,
+    inset 0 -5px 0 #102140,
+    0 0 18px rgba(250, 204, 21, 0.5),
+    0 6px 0 #060a14;
+}
+
+.px-btn-blue:active,
+.px-btn-blue[data-pressed="true"] {
+  background: linear-gradient(180deg, #13264a 0%, #0d1a33 100%);
+  color: #facc15;
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0 0 2px #facc15,
+    inset 0 4px 0 #091124,
+    0 2px 0 #060a14;
+}
+
+/* White Secondary Button */
+.px-btn-white {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #cbd5e1 100%);
+  color: #0a1020;
+  box-shadow:
+    inset 0 0 0 2px #64748b,
+    inset 0 4px 0 #ffffff,
+    inset 0 -4px 0 #94a3b8,
+    0 6px 0 #060a14;
+}
+
+.px-btn-white:hover,
+.px-btn-white[data-selected="true"],
+.px-btn-white:focus-visible {
+  box-shadow:
+    inset 0 0 0 2px #facc15,
+    inset 0 4px 0 #ffffff,
+    inset 0 -4px 0 #94a3b8,
+    0 0 16px rgba(250, 204, 21, 0.5),
+    0 6px 0 #060a14;
+}
+
+.px-btn-white:active,
+.px-btn-white[data-pressed="true"] {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 4px 0 #94a3b8,
+    0 2px 0 #060a14;
+}
+
+/* Disabled / Cooldown style */
+.px-btn-muted {
+  background: linear-gradient(180deg, #27364f 0%, #18253d 100%);
+  color: #94a3b8;
+  box-shadow:
+    inset 0 0 0 2px #475569,
+    inset 0 3px 0 #334155,
+    inset 0 -3px 0 #0e1729,
+    0 5px 0 #060a14;
+}
+
+.px-btn-muted:hover,
+.px-btn-muted[data-selected="true"],
+.px-btn-muted:focus-visible {
+  color: #fde047;
+  box-shadow:
+    inset 0 0 0 2px #facc15,
+    inset 0 3px 0 #3b5582,
+    0 0 12px rgba(250, 204, 21, 0.4),
+    0 5px 0 #060a14;
+}
+
+.px-btn-muted:active,
+.px-btn-muted[data-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow: inset 0 3px 0 #0e1729, 0 2px 0 #060a14;
+}
+
+/* Crisp custom pixel range slider for Settings */
+.px-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: #0a1020;
+  border: 3px solid #0a1020;
+  box-shadow: inset 0 3px 0 #050811;
+  cursor: pointer;
+}
+
+.px-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 26px;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #b45309 100%);
+  border: 3px solid #060a14;
+  box-shadow: inset 0 2px 0 #ffffff, 0 2px 0 #060a14;
+  cursor: pointer;
+}
+
+.px-slider::-moz-range-thumb {
+  width: 20px;
+  height: 26px;
+  border-radius: 0;
+  background: linear-gradient(180deg, #fef08a 0%, #facc15 55%, #b45309 100%);
+  border: 3px solid #060a14;
+  box-shadow: inset 0 2px 0 #ffffff, 0 2px 0 #060a14;
+  cursor: pointer;
+}
+
+/* Big Metallic Green Play Button (Garage bottom-right) */
+.px-btn-green {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 45%, #14532d 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 0 0 2px #dcfce7,
+    inset 0 5px 0 #86efac,
+    inset 0 -5px 0 #0f3f21,
+    0 6px 0 #060a14;
+  text-shadow: 0 3px 0 #060a14;
+}
+
+.px-btn-green:hover,
+.px-btn-green[data-selected="true"],
+.px-btn-green:focus-visible {
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 0 0 2px #facc15,
+    inset 0 5px 0 #bbf7d0,
+    inset 0 -5px 0 #15803d,
+    0 0 24px rgba(74, 222, 128, 0.7),
+    0 6px 0 #060a14;
+}
+
+.px-btn-green:active,
+.px-btn-green[data-pressed="true"] {
+  background: linear-gradient(180deg, #15803d 0%, #14532d 100%);
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0 0 2px #fde047,
+    inset 0 4px 0 #0b331b,
+    0 2px 0 #060a14;
+}
+
+/* Metallic Upgrade Card in Workshop Garage */
+.px-upgrade-card {
+  font-family: var(--font-pixel);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 3px solid #060a14;
+  background: linear-gradient(180deg, #1c3156 0%, #111f38 58%, #0c1628 100%);
+  box-shadow:
+    inset 0 0 0 1px #475569,
+    inset 0 3px 0 #64748b,
+    inset 0 -3px 0 #080f1d,
+    0 4px 0 #060a14;
+  cursor: pointer;
+  outline: none;
+  transition: transform 70ms steps(2), box-shadow 85ms ease, filter 85ms ease;
+}
+
+.px-upgrade-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 3px;
+  background-image:
+    radial-gradient(circle, #cbd5e1 0 1.2px, #334155 1.2px 2.1px, transparent 2.3px),
+    radial-gradient(circle, #cbd5e1 0 1.2px, #334155 1.2px 2.1px, transparent 2.3px),
+    radial-gradient(circle, #94a3b8 0 1.2px, #1e293b 1.2px 2.1px, transparent 2.3px),
+    radial-gradient(circle, #94a3b8 0 1.2px, #1e293b 1.2px 2.1px, transparent 2.3px);
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+  background-position: left top, right top, left bottom, right bottom;
+}
+
+.px-upgrade-card[data-maxed="true"] {
+  background: linear-gradient(180deg, #713f12 0%, #451a03 100%);
+  box-shadow:
+    inset 0 0 0 1px #eab308,
+    inset 0 3px 0 #fde047,
+    inset 0 -3px 0 #290e02,
+    0 4px 0 #060a14;
+}
+
+.px-upgrade-card:hover,
+.px-upgrade-card[data-selected="true"],
+.px-upgrade-card:focus-visible {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 0 0 2px #facc15,
+    inset 0 3px 0 #fef08a,
+    inset 0 -3px 0 #1e3a8a,
+    0 0 16px rgba(250, 204, 21, 0.55),
+    0 7px 0 #060a14;
+}
+
+.px-upgrade-card:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 0 0 2px #facc15,
+    inset 0 3px 0 #0b162b,
+    0 2px 0 #060a14;
+}
+
+/* Metallic Brushed Title Typography (ROAD FURY on Initial screen) */
+.px-title-metal {
+  font-family: var(--font-pixel);
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 36%, #94a3b8 54%, #f8fafc 78%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 3px #060a14;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px 0 #050811) drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+}
+
+.px-title-gold {
+  font-family: var(--font-pixel);
+  background: linear-gradient(180deg, #fef9c3 0%, #facc15 38%, #b45309 58%, #fde047 80%, #eab308 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 3px #060a14;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px 0 #050811) drop-shadow(0 0 22px rgba(250, 204, 21, 0.4));
+}
+
+@keyframes boss-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04); opacity: 0.78; }
+}
+
+.animate-boss-warning {
+  animation: boss-pulse 0.48s steps(2) infinite;
+}
+
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-ring-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.52; }
+  50% { transform: scale(1.08); opacity: 0.85; }
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  20% { opacity: 0.7; }
+  80% { opacity: 0.55; }
+  100% { transform: translateY(-90px) translateX(18px); opacity: 0; }
+}
+
+.animate-spin-ring {
+  animation: spin-ring 4.2s linear infinite;
+}
+
+.animate-spin-ring-rev {
+  animation: spin-ring-rev 6.5s linear infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2.4s ease-in-out infinite;
+}
+
+.animate-float-particle {
+  animation: float-particle 3.8s linear infinite;
+}
+
+/* Physical pixel-art keyboard keycap for Settings Controls */
+.px-keycap {
+  font-family: var(--font-pixel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 60%, #cbd5e1 100%);
+  color: #0a1020;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  border: 2px solid #060a14;
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -3px 0 #94a3b8,
+    0 3px 0 #050811;
+  user-select: none;
+}
+
+.px-keycap-wide {
+  min-width: 72px;
+  padding: 0 10px;
+}
+
+/* Heavy metallic racing start gantry housing */
+.px-gantry {
+  position: relative;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 48%, #0f172a 100%);
+  border: 4px solid #050811;
+  box-shadow:
+    inset 0 0 0 2px #64748b,
+    inset 0 4px 0 #94a3b8,
+    inset 0 -4px 0 #020617,
+    0 8px 0 #050811;
+}
+
+.px-gantry::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 4px;
+  background-image:
+    radial-gradient(circle, #e2e8f0 0 1.4px, #334155 1.4px 2.6px, transparent 2.8px),
+    radial-gradient(circle, #e2e8f0 0 1.4px, #334155 1.4px 2.6px, transparent 2.8px),
+    radial-gradient(circle, #cbd5e1 0 1.4px, #1e293b 1.4px 2.6px, transparent 2.8px),
+    radial-gradient(circle, #cbd5e1 0 1.4px, #1e293b 1.4px 2.6px, transparent 2.8px);
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+  background-position: left top, right top, left bottom, right bottom;
+}
+
+.px-light-socket {
+  position: relative;
+  padding: 4px;
+  border-radius: 9999px;
+  background: #070b13;
+  border: 3px solid #475569;
+  box-shadow: inset 0 4px 0 #02040a, 0 2px 0 #0f172a;
+}
+
+/* Racing start gantry bulb */
+.px-race-light {
+  position: relative;
+  border: 3px solid #050811;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.55);
+  transition: background-color 110ms steps(2), box-shadow 120ms ease;
+}
+
+.px-race-light::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 22%;
+  width: 30%;
+  height: 22%;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.48);
+  pointer-events: none;
+}
+
